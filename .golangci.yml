@@ -1,0 +1,75 @@
+version: "2"
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - copyloopvar
+    - errcheck
+    - errname
+    - errorlint
+    - exhaustive
+    - goprintffuncname
+    - gosec
+    - govet
+    - ineffassign
+    - mirror
+    - misspell
+    - nestif
+    - nilnil
+    - nolintlint
+    - nosprintfhostport
+    - revive
+    - staticcheck
+    - unconvert
+    - unused
+    - wastedassign
+    - whitespace
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: true
+    govet:
+      enable:
+        - nilness
+        - reflectvaluecompare
+        - shadow
+        - sortslice
+        - unusedwrite
+  exclusions:
+    generated: lax
+    rules:
+      - linters:
+          - revive
+        text: 'unused-parameter: parameter \S+ seems to be unused, consider removing or renaming it as _'
+      - linters:
+          - revive
+        text: 'empty-block: this block is empty, you can remove it'
+      - linters:
+          - revive
+        text: should have a package comment
+      - linters:
+          - revive
+        path: _test\.go$
+        text: should not use dot imports
+      - linters:
+          - errcheck
+        text: return value of .((os\.)?std(out|err)\..*|.*Close|.*Flush|os\.Remove(All)?|.*print(f|ln)?|os\.(Un)?Setenv). is not checked
+      - linters:
+          - errcheck
+        text: should check returned error before deferring
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
